@@ -1,0 +1,1116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Taberna do Castelo - Authentic Portuguese Cuisine in Alfama</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap');
+        
+        :root {
+            --primary-color: #d4a574;
+            --secondary-color: #8b4513;
+            --accent-color: #ff6b35;
+            --text-light: #f5f5f5;
+            --text-dark: #2c2c2c;
+            --bg-light: #faf8f5;
+            --bg-dark: #1a1a1a;
+            --card-light: #ffffff;
+            --card-dark: #2a2a2a;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            transition: all 0.3s ease;
+            overflow-x: hidden;
+        }
+
+        .font-display {
+            font-family: 'Playfair Display', serif;
+        }
+
+        /* Theme Classes */
+        .light-theme {
+            background-color: var(--bg-light);
+            color: var(--text-dark);
+        }
+
+        .dark-theme {
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+        }
+
+        /* 3D Hero Section */
+        .hero-3d {
+            height: 100vh;
+            position: relative;
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            overflow: hidden;
+            perspective: 1000px;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 10;
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+
+        /* Floating 3D Elements */
+        .floating-element {
+            position: absolute;
+            animation: float 6s ease-in-out infinite;
+            transform-style: preserve-3d;
+        }
+
+        .floating-element:nth-child(1) {
+            top: 20%;
+            left: 10%;
+            animation-delay: 0s;
+        }
+
+        .floating-element:nth-child(2) {
+            top: 60%;
+            right: 15%;
+            animation-delay: -2s;
+        }
+
+        .floating-element:nth-child(3) {
+            bottom: 30%;
+            left: 20%;
+            animation-delay: -4s;
+        }
+
+        .floating-element:nth-child(4) {
+            top: 40%;
+            right: 30%;
+            animation-delay: -1s;
+        }
+
+        .floating-element:nth-child(5) {
+            bottom: 20%;
+            right: 10%;
+            animation-delay: -3s;
+        }
+
+        @keyframes float {
+            0%, 100% {
+                transform: translateY(0px) rotateX(0deg) rotateY(0deg);
+            }
+            25% {
+                transform: translateY(-20px) rotateX(10deg) rotateY(5deg);
+            }
+            50% {
+                transform: translateY(-10px) rotateX(-5deg) rotateY(-10deg);
+            }
+            75% {
+                transform: translateY(-30px) rotateX(5deg) rotateY(15deg);
+            }
+        }
+
+        /* 3D Food Icons */
+        .food-icon-3d {
+            width: 80px;
+            height: 80px;
+            background: linear-gradient(145deg, rgba(212, 165, 116, 0.2), rgba(255, 107, 53, 0.2));
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+            transform-style: preserve-3d;
+            transition: all 0.3s ease;
+        }
+
+        .food-icon-3d:hover {
+            transform: rotateY(180deg) scale(1.1);
+            box-shadow: 0 12px 40px rgba(255, 107, 53, 0.4);
+        }
+
+        /* Animated Background Particles */
+        .particle {
+            position: absolute;
+            background: rgba(212, 165, 116, 0.6);
+            border-radius: 50%;
+            animation: particle-float 8s linear infinite;
+        }
+
+        @keyframes particle-float {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* 3D Title Animation */
+        .title-3d {
+            font-size: clamp(3rem, 8vw, 6rem);
+            font-weight: 700;
+            background: linear-gradient(45deg, #d4a574, #ff6b35, #ffffff, #d4a574);
+            background-size: 400% 400%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: gradient-shift 4s ease-in-out infinite, title-glow 2s ease-in-out infinite alternate;
+            text-shadow: 0 0 30px rgba(212, 165, 116, 0.5);
+            transform-style: preserve-3d;
+        }
+
+        @keyframes gradient-shift {
+            0%, 100% {
+                background-position: 0% 50%;
+            }
+            50% {
+                background-position: 100% 50%;
+            }
+        }
+
+        @keyframes title-glow {
+            0% {
+                filter: drop-shadow(0 0 20px rgba(212, 165, 116, 0.5));
+            }
+            100% {
+                filter: drop-shadow(0 0 40px rgba(255, 107, 53, 0.8));
+            }
+        }
+
+        /* Neumorphic Effects */
+        .neomorphic-light {
+            background: #f0f0f0;
+            box-shadow: 8px 8px 16px #d1d1d1, -8px -8px 16px #ffffff;
+        }
+
+        .neomorphic-dark {
+            background: #2a2a2a;
+            box-shadow: 8px 8px 16px #1a1a1a, -8px -8px 16px #3a3a3a;
+        }
+
+        .neomorphic-inset-light {
+            background: #f0f0f0;
+            box-shadow: inset 8px 8px 16px #d1d1d1, inset -8px -8px 16px #ffffff;
+        }
+
+        .neomorphic-inset-dark {
+            background: #2a2a2a;
+            box-shadow: inset 8px 8px 16px #1a1a1a, inset -8px -8px 16px #3a3a3a;
+        }
+
+        /* Pill Navigation */
+        .pill-nav {
+            backdrop-filter: blur(20px);
+            border-radius: 50px;
+            padding: 12px 24px;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* Enhanced Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-100px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes slideInRight {
+            from {
+                opacity: 0;
+                transform: translateX(100px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+
+        @keyframes scaleIn {
+            from {
+                opacity: 0;
+                transform: scale(0.8);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+
+        @keyframes pulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+        }
+
+        .animate-fade-in-up {
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .animate-slide-in-left {
+            animation: slideInLeft 1s ease-out;
+        }
+
+        .animate-slide-in-right {
+            animation: slideInRight 1s ease-out;
+        }
+
+        .animate-scale-in {
+            animation: scaleIn 0.8s ease-out;
+        }
+
+        .animate-pulse-hover:hover {
+            animation: pulse 0.6s ease-in-out;
+        }
+
+        /* Enhanced Button Styles */
+        .btn-3d {
+            background: linear-gradient(145deg, #d4a574, #b8956a);
+            border: none;
+            border-radius: 50px;
+            padding: 16px 32px;
+            font-weight: 600;
+            font-size: 1.1rem;
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 25px rgba(212, 165, 116, 0.3);
+            transform: translateY(0);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-3d::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s;
+        }
+
+        .btn-3d:hover::before {
+            left: 100%;
+        }
+
+        .btn-3d:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 35px rgba(212, 165, 116, 0.4);
+        }
+
+        .btn-3d:active {
+            transform: translateY(-1px);
+        }
+
+        /* Section Improvements */
+        .section-enhanced {
+            padding: 100px 0;
+            position: relative;
+        }
+
+        .section-bg-pattern {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            opacity: 0.03;
+            background-image: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="2" fill="currentColor"/></svg>');
+            background-size: 50px 50px;
+        }
+
+        /* Menu Card Enhancements */
+        .menu-card-3d {
+            background: rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 25px;
+            padding: 30px;
+            transition: all 0.4s ease;
+            transform-style: preserve-3d;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .menu-card-3d::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(135deg, rgba(212, 165, 116, 0.1), rgba(255, 107, 53, 0.1));
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .menu-card-3d:hover::before {
+            opacity: 1;
+        }
+
+        .menu-card-3d:hover {
+            transform: translateY(-10px) rotateX(5deg);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.2);
+        }
+
+        /* Smooth Scrolling */
+        html {
+            scroll-behavior: smooth;
+        }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: var(--bg-light);
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(45deg, var(--primary-color), var(--accent-color));
+            border-radius: 4px;
+        }
+
+        .dark-theme ::-webkit-scrollbar-track {
+            background: var(--bg-dark);
+        }
+
+        /* Mobile Menu */
+        .mobile-menu {
+            transform: translateX(-100%);
+            transition: transform 0.3s ease;
+        }
+
+        .mobile-menu.active {
+            transform: translateX(0);
+        }
+
+        /* Visitor Counter Animation */
+        .counter-digit {
+            display: inline-block;
+            transition: transform 0.3s ease;
+        }
+
+        .counter-digit.flip {
+            transform: rotateY(180deg);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .floating-element {
+                display: none;
+            }
+            
+            .title-3d {
+                font-size: 3rem;
+            }
+            
+            .food-icon-3d {
+                width: 60px;
+                height: 60px;
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body class="light-theme" id="body">
+    <!-- Navigation -->
+    <nav class="fixed top-4 left-4 right-4 z-50 pill-nav neomorphic-light" id="nav">
+        <div class="flex items-center justify-between">
+            <!-- Restaurant Name -->
+            <div class="flex items-center">
+                <div class="text-orange-500 text-2xl mr-2">🏰</div>
+                <div>
+                    <h1 class="font-display font-bold text-lg" data-en="Taberna do Castelo" data-es="Taberna do Castelo">Taberna do Castelo</h1>
+                    <p class="text-xs opacity-70" data-en="Authentic Portuguese" data-es="Auténtico Portugués">Authentic Portuguese</p>
+                </div>
+            </div>
+
+            <!-- Desktop Navigation -->
+            <div class="hidden md:flex items-center space-x-6">
+                <a href="#home" class="nav-link text-sm font-medium hover:text-orange-500 transition-colors">
+                    <i class="fas fa-home mr-2"></i>Home
+                </a>
+                <a href="#menu" class="nav-link text-sm font-medium hover:text-orange-500 transition-colors">
+                    <i class="fas fa-utensils mr-2"></i>Menu
+                </a>
+                <a href="#about" class="nav-link text-sm font-medium hover:text-orange-500 transition-colors">
+                    <i class="fas fa-info-circle mr-2"></i>About
+                </a>
+                <a href="#location" class="nav-link text-sm font-medium hover:text-orange-500 transition-colors">
+                    <i class="fas fa-map-marker-alt mr-2"></i>Location
+                </a>
+            </div>
+
+            <!-- Right Side Controls -->
+            <div class="flex items-center space-x-4">
+                <!-- Language Toggle -->
+                <button id="langToggle" class="pill-nav neomorphic-inset-light px-3 py-1 text-xs font-medium">
+                    <span id="currentLang">EN</span> / <span class="opacity-50" id="altLang">ES</span>
+                </button>
+
+                <!-- Theme Toggle -->
+                <button id="themeToggle" class="pill-nav neomorphic-inset-light px-3 py-2">
+                    <i class="fas fa-sun" id="themeIcon"></i>
+                </button>
+
+                <!-- Mobile Menu Button -->
+                <button id="mobileMenuBtn" class="md:hidden pill-nav neomorphic-inset-light px-3 py-2">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu -->
+    <div id="mobileMenu" class="mobile-menu fixed top-0 left-0 w-full h-full bg-black bg-opacity-90 z-40 md:hidden">
+        <div class="flex flex-col items-center justify-center h-full space-y-8 text-white">
+            <a href="#home" class="mobile-nav-link text-2xl font-medium">Home</a>
+            <a href="#menu" class="mobile-nav-link text-2xl font-medium">Menu</a>
+            <a href="#about" class="mobile-nav-link text-2xl font-medium">About</a>
+            <a href="#location" class="mobile-nav-link text-2xl font-medium">Location</a>
+        </div>
+    </div>
+
+    <!-- 3D Hero Section -->
+    <section id="home" class="hero-3d">
+        <!-- Animated Background Particles -->
+        <div class="particles-container">
+            <!-- Particles will be generated by JavaScript -->
+        </div>
+
+        <!-- Floating 3D Food Elements -->
+        <div class="floating-element">
+            <div class="food-icon-3d">🐙</div>
+        </div>
+        <div class="floating-element">
+            <div class="food-icon-3d">🥘</div>
+        </div>
+        <div class="floating-element">
+            <div class="food-icon-3d">🐟</div>
+        </div>
+        <div class="floating-element">
+            <div class="food-icon-3d">🍷</div>
+        </div>
+        <div class="floating-element">
+            <div class="food-icon-3d">🍮</div>
+        </div>
+
+        <!-- Hero Content -->
+        <div class="hero-content">
+            <div class="max-w-4xl mx-auto px-6 text-center text-white">
+                <h1 class="title-3d font-display mb-8" data-en="Taberna do Castelo" data-es="Taberna do Castelo">
+                    Taberna do Castelo
+                </h1>
+                <p class="text-xl md:text-2xl mb-12 opacity-90 animate-fade-in-up" style="animation-delay: 0.5s;" data-en="Authentic Portuguese Flavor in the Heart of Alfama" data-es="Auténtico Sabor Portugués en el Corazón de Alfama">
+                    Authentic Portuguese Flavor in the Heart of Alfama
+                </p>
+                <div class="flex flex-col md:flex-row gap-6 justify-center animate-fade-in-up" style="animation-delay: 1s;">
+                    <button class="btn-3d" data-en="View Menu" data-es="Ver Menú">
+                        <i class="fas fa-utensils mr-2"></i>View Menu
+                    </button>
+                    <button class="btn-3d" data-en="Reserve a Table" data-es="Reservar Mesa">
+                        <i class="fas fa-calendar-alt mr-2"></i>Reserve a Table
+                    </button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="section-enhanced">
+        <div class="section-bg-pattern"></div>
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="text-center mb-20 animate-fade-in-up">
+                <h2 class="font-display text-5xl md:text-6xl font-bold mb-8 bg-gradient-to-r from-orange-500 to-yellow-600 bg-clip-text text-transparent" data-en="Our Story" data-es="Nuestra Historia">Our Story</h2>
+                <p class="text-xl md:text-2xl max-w-4xl mx-auto opacity-80 leading-relaxed" data-en="Nestled by Lisbon's castle walls, Taberna do Castelo offers grilled octopus, seafood paella, and charming Alfama hospitality that captures the soul of Portugal." data-es="Ubicado junto a las murallas del castillo de Lisboa, Taberna do Castelo ofrece pulpo a la parrilla, paella de mariscos y la encantadora hospitalidad de Alfama que captura el alma de Portugal.">
+                    Nestled by Lisbon's castle walls, Taberna do Castelo offers grilled octopus, seafood paella, and charming Alfama hospitality that captures the soul of Portugal.
+                </p>
+            </div>
+
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+                <!-- Story Content -->
+                <div class="animate-slide-in-left">
+                    <div class="space-y-6">
+                        <div class="flex items-start space-x-4">
+                            <div class="w-12 h-12 bg-gradient-to-r from-orange-500 to-yellow-600 rounded-full flex items-center justify-center text-white font-bold text-xl">1</div>
+                            <div>
+                                <h3 class="text-2xl font-bold mb-2" data-en="Heritage Since 1987" data-es="Patrimonio Desde 1987">Heritage Since 1987</h3>
+                                <p class="opacity-80" data-en="Three generations of authentic Portuguese cooking traditions" data-es="Tres generaciones de auténticas tradiciones culinarias portuguesas">Three generations of authentic Portuguese cooking traditions</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-4">
+                            <div class="w-12 h-12 bg-gradient-to-r from-orange-500 to-yellow-600 rounded-full flex items-center justify-center text-white font-bold text-xl">2</div>
+                            <div>
+                                <h3 class="text-2xl font-bold mb-2" data-en="Fresh Daily Catch" data-es="Pesca Fresca Diaria">Fresh Daily Catch</h3>
+                                <p class="opacity-80" data-en="Sourced directly from local fishermen at dawn" data-es="Obtenido directamente de pescadores locales al amanecer">Sourced directly from local fishermen at dawn</p>
+                            </div>
+                        </div>
+                        <div class="flex items-start space-x-4">
+                            <div class="w-12 h-12 bg-gradient-to-r from-orange-500 to-yellow-600 rounded-full flex items-center justify-center text-white font-bold text-xl">3</div>
+                            <div>
+                                <h3 class="text-2xl font-bold mb-2" data-en="Alfama Atmosphere" data-es="Atmósfera de Alfama">Alfama Atmosphere</h3>
+                                <p class="opacity-80" data-en="Dine with views of ancient castle walls and cobblestone streets" data-es="Cena con vistas a las antiguas murallas del castillo y calles empedradas">Dine with views of ancient castle walls and cobblestone streets</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Testimonial Card -->
+                <div class="animate-slide-in-right">
+                    <div class="menu-card-3d text-center" id="testimonialCard">
+                        <div class="text-6xl mb-6">⭐</div>
+                        <blockquote class="text-xl md:text-2xl font-medium mb-6 italic" data-en="One of the best meals I had in Lisbon… the octopus blew this American away!" data-es="¡Una de las mejores comidas que tuve en Lisboa... el pulpo sorprendió a este americano!">
+                            "One of the best meals I had in Lisbon… the octopus blew this American away!"
+                        </blockquote>
+                        <cite class="text-orange-500 font-semibold text-lg">- Wanderlog Traveler</cite>
+                        <div class="flex justify-center mt-4 space-x-1">
+                            <span class="text-yellow-500 text-2xl">⭐⭐⭐⭐⭐</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Menu Section -->
+    <section id="menu" class="section-enhanced">
+        <div class="section-bg-pattern"></div>
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-20">
+                <h2 class="font-display text-5xl md:text-6xl font-bold mb-8 bg-gradient-to-r from-orange-500 to-yellow-600 bg-clip-text text-transparent" data-en="Signature Dishes" data-es="Platos Especiales">Signature Dishes</h2>
+                <p class="text-xl opacity-80" data-en="Taste the authentic flavors of Portugal" data-es="Prueba los auténticos sabores de Portugal">Taste the authentic flavors of Portugal</p>
+            </div>
+
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Menu Items -->
+                <div class="menu-card-3d text-center animate-scale-in" style="animation-delay: 0.1s;" id="menuItem1">
+                    <div class="text-6xl mb-6">🐙</div>
+                    <h3 class="font-display text-2xl font-bold mb-4" data-en="Grilled Octopus" data-es="Pulpo a la Parrilla">Grilled Octopus</h3>
+                    <p class="opacity-80 mb-6 text-lg" data-en="Tender octopus grilled to perfection with Portuguese spices and olive oil" data-es="Pulpo tierno a la parrilla con especias portuguesas y aceite de oliva">Tender octopus grilled to perfection with Portuguese spices and olive oil</p>
+                    <div class="flex justify-between items-center">
+                        <span class="text-3xl font-bold text-orange-500">€18</span>
+                        <button class="bg-gradient-to-r from-orange-500 to-yellow-600 text-white px-4 py-2 rounded-full font-semibold hover:shadow-lg transition-all">
+                            <i class="fas fa-plus mr-1"></i>Add
+                        </button>
+                    </div>
+                </div>
+
+                <div class="menu-card-3d text-center animate-scale-in" style="animation-delay: 0.2s;" id="menuItem2">
+                    <div class="text-6xl mb-6">🥘</div>
+                    <h3 class="font-display text-2xl font-bold mb-4" data-en="Seafood Paella" data-es="Paella de Mariscos">Seafood Paella</h3>
+                    <p class="opacity-80 mb-6 text-lg" data-en="Traditional paella with fresh seafood, saffron, and bomba rice" data-es="Paella tradicional con mariscos frescos, azafrán y arroz bomba">Traditional paella with fresh seafood, saffron, and bomba rice</p>
+                    <div class="flex justify-between items-center">
+                        <span class="text-3xl font-bold text-orange-500">€22</span>
+                        <button class="bg-gradient-to-r from-orange-500 to-yellow-600 text-white px-4 py-2 rounded-full font-semibold hover:shadow-lg transition-all">
+                            <i class="fas fa-plus mr-1"></i>Add
+                        </button>
+                    </div>
+                </div>
+
+                <div class="menu-card-3d text-center animate-scale-in" style="animation-delay: 0.3s;" id="menuItem3">
+                    <div class="text-6xl mb-6">🐟</div>
+                    <h3 class="font-display text-2xl font-bold mb-4" data-en="Grilled Sardines" data-es="Sardinas a la Parrilla">Grilled Sardines</h3>
+                    <p class="opacity-80 mb-6 text-lg" data-en="Fresh sardines with olive oil, herbs, and roasted peppers" data-es="Sardinas frescas con aceite de oliva, hierbas y pimientos asados">Fresh sardines with olive oil, herbs, and roasted peppers</p>
+                    <div class="flex justify-between items-center">
+                        <span class="text-3xl font-bold text-orange-500">€14</span>
+                        <button class="bg-gradient-to-r from-orange-500 to-yellow-600 text-white px-4 py-2 rounded-full font-semibold hover:shadow-lg transition-all">
+                            <i class="fas fa-plus mr-1"></i>Add
+                        </button>
+                    </div>
+                </div>
+
+                <div class="menu-card-3d text-center animate-scale-in" style="animation-delay: 0.4s;" id="menuItem4">
+                    <div class="text-6xl mb-6">🍤</div>
+                    <h3 class="font-display text-2xl font-bold mb-4" data-en="Bacalhau à Brás" data-es="Bacalhau à Brás">Bacalhau à Brás</h3>
+                    <p class="opacity-80 mb-6 text-lg" data-en="Traditional cod dish with scrambled eggs, potatoes, and olives" data-es="Plato tradicional de bacalao con huevos revueltos, patatas y aceitunas">Traditional cod dish with scrambled eggs, potatoes, and olives</p>
+                    <div class="flex justify-between items-center">
+                        <span class="text-3xl font-bold text-orange-500">€16</span>
+                        <button class="bg-gradient-to-r from-orange-500 to-yellow-600 text-white px-4 py-2 rounded-full font-semibold hover:shadow-lg transition-all">
+                            <i class="fas fa-plus mr-1"></i>Add
+                        </button>
+                    </div>
+                </div>
+
+                <div class="menu-card-3d text-center animate-scale-in" style="animation-delay: 0.5s;" id="menuItem5">
+                    <div class="text-6xl mb-6">🍷</div>
+                    <h3 class="font-display text-2xl font-bold mb-4" data-en="Portuguese Tapas" data-es="Tapas Portuguesas">Portuguese Tapas</h3>
+                    <p class="opacity-80 mb-6 text-lg" data-en="Selection of local cheeses, olives, cured meats, and bread" data-es="Selección de quesos locales, aceitunas, embutidos y pan">Selection of local cheeses, olives, cured meats, and bread</p>
+                    <div class="flex justify-between items-center">
+                        <span class="text-3xl font-bold text-orange-500">€12</span>
+                        <button class="bg-gradient-to-r from-orange-500 to-yellow-600 text-white px-4 py-2 rounded-full font-semibold hover:shadow-lg transition-all">
+                            <i class="fas fa-plus mr-1"></i>Add
+                        </button>
+                    </div>
+                </div>
+
+                <div class="menu-card-3d text-center animate-scale-in" style="animation-delay: 0.6s;" id="menuItem6">
+                    <div class="text-6xl mb-6">🍮</div>
+                    <h3 class="font-display text-2xl font-bold mb-4" data-en="Pastéis de Nata" data-es="Pastéis de Nata">Pastéis de Nata</h3>
+                    <p class="opacity-80 mb-6 text-lg" data-en="Traditional Portuguese custard tarts with cinnamon" data-es="Tartas de crema tradicionales portuguesas con canela">Traditional Portuguese custard tarts with cinnamon</p>
+                    <div class="flex justify-between items-center">
+                        <span class="text-3xl font-bold text-orange-500">€6</span>
+                        <button class="bg-gradient-to-r from-orange-500 to-yellow-600 text-white px-4 py-2 rounded-full font-semibold hover:shadow-lg transition-all">
+                            <i class="fas fa-plus mr-1"></i>Add
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reviews Section -->
+    <section class="section-enhanced">
+        <div class="section-bg-pattern"></div>
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="text-center mb-20">
+                <h2 class="font-display text-5xl md:text-6xl font-bold mb-8 bg-gradient-to-r from-orange-500 to-yellow-600 bg-clip-text text-transparent" data-en="What Our Guests Say" data-es="Lo Que Dicen Nuestros Huéspedes">What Our Guests Say</h2>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8">
+                <div class="menu-card-3d animate-fade-in-up" style="animation-delay: 0.1s;" id="review1">
+                    <div class="flex justify-center mb-4">
+                        <span class="text-yellow-500 text-2xl">⭐⭐⭐⭐⭐</span>
+                    </div>
+                    <p class="mb-6 text-lg italic" data-en="Lovely welcome… Bacalhau à Brás was fantastic. The atmosphere is truly authentic Portuguese." data-es="Bienvenida encantadora... El Bacalhau à Brás estaba fantástico. La atmósfera es verdaderamente auténtica portuguesa.">"Lovely welcome… Bacalhau à Brás was fantastic. The atmosphere is truly authentic Portuguese."</p>
+                    <cite class="text-orange-500 font-semibold">- TheFork Diner</cite>
+                </div>
+
+                <div class="menu-card-3d animate-fade-in-up" style="animation-delay: 0.2s;" id="review2">
+                    <div class="flex justify-center mb-4">
+                        <span class="text-yellow-500 text-2xl">⭐⭐⭐⭐⭐</span>
+                    </div>
+                    <p class="mb-6 text-lg italic" data-en="Grilled cod fish was amazing… they served us with kindness and the location is perfect." data-es="El bacalao a la parrilla estaba increíble... nos sirvieron con amabilidad y la ubicación es perfecta.">"Grilled cod fish was amazing… they served us with kindness and the location is perfect."</p>
+                    <cite class="text-orange-500 font-semibold">- TheFork Diner</cite>
+                </div>
+
+                <div class="menu-card-3d animate-fade-in-up" style="animation-delay: 0.3s;" id="review3">
+                    <div class="flex justify-center mb-4">
+                        <span class="text-yellow-500 text-2xl">⭐⭐⭐⭐⭐</span>
+                    </div>
+                    <p class="mb-6 text-lg italic" data-en="Perfect location in Alfama with authentic Portuguese atmosphere. Best octopus in Lisbon!" data-es="Ubicación perfecta en Alfama con auténtica atmósfera portuguesa. ¡El mejor pulpo de Lisboa!">"Perfect location in Alfama with authentic Portuguese atmosphere. Best octopus in Lisbon!"</p>
+                    <cite class="text-orange-500 font-semibold">- TripAdvisor</cite>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Location Section -->
+    <section id="location" class="section-enhanced">
+        <div class="section-bg-pattern"></div>
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="text-center mb-20">
+                <h2 class="font-display text-5xl md:text-6xl font-bold mb-8 bg-gradient-to-r from-orange-500 to-yellow-600 bg-clip-text text-transparent" data-en="Visit Us" data-es="Visítanos">Visit Us</h2>
+                <p class="text-xl opacity-80" data-en="Find us in the heart of historic Alfama" data-es="Encuéntranos en el corazón del histórico Alfama">Find us in the heart of historic Alfama</p>
+            </div>
+
+            <div class="grid lg:grid-cols-2 gap-16 items-center">
+                <div class="animate-slide-in-left">
+                    <div class="menu-card-3d" id="locationInfo">
+                        <h3 class="font-display text-3xl font-bold mb-8 text-center" data-en="Location & Hours" data-es="Ubicación y Horarios">Location & Hours</h3>
+                        
+                        <div class="space-y-6">
+                            <div class="flex items-start space-x-4">
+                                <div class="w-12 h-12 bg-gradient-to-r from-orange-500 to-yellow-600 rounded-full flex items-center justify-center text-white">
+                                    <i class="fas fa-map-marker-alt"></i>
+                                </div>
+                                <div>
+                                    <p class="font-semibold text-xl mb-2" data-en="Address" data-es="Dirección">Address</p>
+                                    <p class="opacity-80 text-lg">Rua do Chão da Feira, 25<br>1100-129 Lisboa, Portugal</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start space-x-4">
+                                <div class="w-12 h-12 bg-gradient-to-r from-orange-500 to-yellow-600 rounded-full flex items-center justify-center text-white">
+                                    <i class="fas fa-clock"></i>
+                                </div>
+                                <div>
+                                    <p class="font-semibold text-xl mb-2" data-en="Hours" data-es="Horarios">Hours</p>
+                                    <p class="opacity-80 text-lg" data-en="Sunday - Saturday: 10:00 AM - 11:00 PM" data-es="Domingo - Sábado: 10:00 AM - 11:00 PM">Sunday - Saturday: 10:00 AM - 11:00 PM</p>
+                                </div>
+                            </div>
+
+                            <div class="flex items-start space-x-4">
+                                <div class="w-12 h-12 bg-gradient-to-r from-orange-500 to-yellow-600 rounded-full flex items-center justify-center text-white">
+                                    <i class="fas fa-phone"></i>
+                                </div>
+                                <div>
+                                    <p class="font-semibold text-xl mb-2" data-en="Phone" data-es="Teléfono">Phone</p>
+                                    <p class="opacity-80 text-lg">+351 21 887 5962</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <button class="btn-3d w-full mt-8" data-en="Open in Maps" data-es="Abrir en Mapas">
+                            <i class="fas fa-external-link-alt mr-2"></i><span data-en="Open in Maps" data-es="Abrir en Mapas">Open in Maps</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="animate-slide-in-right">
+                    <div class="menu-card-3d overflow-hidden">
+                        <iframe 
+                            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3113.0123456789!2d-9.1336!3d38.7139!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMzjCsDQyJzUwLjAiTiA5wrAwOCcwMS4zIlc!5e0!3m2!1sen!2spt!4v1234567890"
+                            width="100%" 
+                            height="450" 
+                            style="border:0; border-radius: 15px;" 
+                            allowfullscreen="" 
+                            loading="lazy" 
+                            referrerpolicy="no-referrer-when-downgrade">
+                        </iframe>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Social Media Section -->
+    <section class="section-enhanced">
+        <div class="section-bg-pattern"></div>
+        <div class="max-w-4xl mx-auto px-6 text-center">
+            <h2 class="font-display text-5xl md:text-6xl font-bold mb-8 bg-gradient-to-r from-orange-500 to-yellow-600 bg-clip-text text-transparent" data-en="Follow Our Journey" data-es="Sigue Nuestro Viaje">Follow Our Journey</h2>
+            <p class="text-xl opacity-80 mb-16" data-en="Stay connected for daily specials and behind-the-scenes moments" data-es="Mantente conectado para especiales diarios y momentos tras bambalinas">Stay connected for daily specials and behind-the-scenes moments</p>
+            
+            <div class="flex justify-center space-x-8">
+                <a href="#" class="menu-card-3d w-20 h-20 flex items-center justify-center text-3xl text-blue-600 animate-pulse-hover transition-all hover:shadow-2xl" id="facebookLink">
+                    <i class="fab fa-facebook-f"></i>
+                </a>
+                <a href="#" class="menu-card-3d w-20 h-20 flex items-center justify-center text-3xl text-pink-600 animate-pulse-hover transition-all hover:shadow-2xl" id="instagramLink">
+                    <i class="fab fa-instagram"></i>
+                </a>
+                <a href="#" class="menu-card-3d w-20 h-20 flex items-center justify-center text-3xl text-red-600 animate-pulse-hover transition-all hover:shadow-2xl" id="yelpLink">
+                    <i class="fab fa-yelp"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="section-enhanced border-t border-opacity-20">
+        <div class="max-w-6xl mx-auto px-6">
+            <div class="text-center mb-12">
+                <div class="menu-card-3d inline-block px-8 py-4" id="visitorCounter">
+                    <span class="text-lg" data-en="You are visitor number" data-es="Eres el visitante número">You are visitor number</span>
+                    <span class="font-bold text-orange-500 ml-2 text-2xl" id="counterDisplay">1,247</span>
+                </div>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-12 text-center md:text-left mb-12">
+                <div>
+                    <h3 class="font-display text-3xl font-bold mb-6">Taberna do Castelo</h3>
+                    <p class="opacity-80 text-lg" data-en="Authentic Portuguese cuisine in the heart of Alfama since 1987" data-es="Auténtica cocina portuguesa en el corazón de Alfama desde 1987">Authentic Portuguese cuisine in the heart of Alfama since 1987</p>
+                </div>
+
+                <div>
+                    <h4 class="font-semibold text-xl mb-6" data-en="Quick Links" data-es="Enlaces Rápidos">Quick Links</h4>
+                    <div class="space-y-3">
+                        <a href="#menu" class="block opacity-80 hover:opacity-100 transition-opacity text-lg" data-en="Menu" data-es="Menú">Menu</a>
+                        <a href="#about" class="block opacity-80 hover:opacity-100 transition-opacity text-lg" data-en="About" data-es="Acerca de">About</a>
+                        <a href="#location" class="block opacity-80 hover:opacity-100 transition-opacity text-lg" data-en="Location" data-es="Ubicación">Location</a>
+                    </div>
+                </div>
+
+                <div>
+                    <h4 class="font-semibold text-xl mb-6" data-en="Contact" data-es="Contacto">Contact</h4>
+                    <div class="space-y-3 opacity-80 text-lg">
+                        <p>+351 21 887 5962</p>
+                        <p>info@tabernadocastelo.pt</p>
+                        <p>Rua do Chão da Feira, 25</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="border-t border-opacity-20 pt-8 text-center opacity-60">
+                <p class="text-lg">&copy; 2024 Taberna do Castelo. <span data-en="All rights reserved." data-es="Todos los derechos reservados.">All rights reserved.</span></p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Create animated particles
+        function createParticles() {
+            const particlesContainer = document.querySelector('.particles-container');
+            
+            for (let i = 0; i < 50; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.width = Math.random() * 4 + 2 + 'px';
+                particle.style.height = particle.style.width;
+                particle.style.animationDelay = Math.random() * 8 + 's';
+                particle.style.animationDuration = (Math.random() * 3 + 5) + 's';
+                particlesContainer.appendChild(particle);
+            }
+        }
+
+        // Theme Toggle
+        const themeToggle = document.getElementById('themeToggle');
+        const body = document.getElementById('body');
+        const themeIcon = document.getElementById('themeIcon');
+        const nav = document.getElementById('nav');
+        
+        let isDark = false;
+
+        themeToggle.addEventListener('click', () => {
+            isDark = !isDark;
+            
+            if (isDark) {
+                body.className = 'dark-theme';
+                themeIcon.className = 'fas fa-moon';
+                nav.className = nav.className.replace('neomorphic-light', 'neomorphic-dark');
+                
+                // Update all neomorphic elements
+                document.querySelectorAll('.neomorphic-light').forEach(el => {
+                    el.className = el.className.replace('neomorphic-light', 'neomorphic-dark');
+                });
+                document.querySelectorAll('.neomorphic-inset-light').forEach(el => {
+                    el.className = el.className.replace('neomorphic-inset-light', 'neomorphic-inset-dark');
+                });
+            } else {
+                body.className = 'light-theme';
+                themeIcon.className = 'fas fa-sun';
+                nav.className = nav.className.replace('neomorphic-dark', 'neomorphic-light');
+                
+                // Update all neomorphic elements
+                document.querySelectorAll('.neomorphic-dark').forEach(el => {
+                    el.className = el.className.replace('neomorphic-dark', 'neomorphic-light');
+                });
+                document.querySelectorAll('.neomorphic-inset-dark').forEach(el => {
+                    el.className = el.className.replace('neomorphic-inset-dark', 'neomorphic-inset-light');
+                });
+            }
+        });
+
+        // Language Toggle
+        const langToggle = document.getElementById('langToggle');
+        const currentLang = document.getElementById('currentLang');
+        const altLang = document.getElementById('altLang');
+        
+        let isEnglish = true;
+
+        langToggle.addEventListener('click', () => {
+            isEnglish = !isEnglish;
+            
+            if (isEnglish) {
+                currentLang.textContent = 'EN';
+                altLang.textContent = 'ES';
+                updateLanguage('en');
+            } else {
+                currentLang.textContent = 'ES';
+                altLang.textContent = 'EN';
+                updateLanguage('es');
+            }
+        });
+
+        function updateLanguage(lang) {
+            document.querySelectorAll('[data-en]').forEach(el => {
+                if (lang === 'en') {
+                    el.textContent = el.getAttribute('data-en');
+                } else {
+                    el.textContent = el.getAttribute('data-es');
+                }
+            });
+        }
+
+        // Mobile Menu
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('active');
+        });
+
+        // Close mobile menu when clicking nav links
+        document.querySelectorAll('.mobile-nav-link').forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.remove('active');
+            });
+        });
+
+        // Visitor Counter Animation
+        function animateCounter() {
+            const counter = document.getElementById('counterDisplay');
+            let count = parseInt(localStorage.getItem('visitorCount') || '1247');
+            count += Math.floor(Math.random() * 3) + 1;
+            localStorage.setItem('visitorCount', count.toString());
+            
+            counter.textContent = count.toLocaleString();
+            
+            // Add flip animation
+            counter.classList.add('counter-digit');
+            setTimeout(() => {
+                counter.classList.add('flip');
+                setTimeout(() => {
+                    counter.classList.remove('flip');
+                }, 300);
+            }, 100);
+        }
+
+        // Animate counter on page load
+        setTimeout(animateCounter, 3000);
+
+        // Enhanced scroll animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0) translateX(0) scale(1)';
+                }
+            });
+        }, observerOptions);
+
+        // Observe all animated elements
+        document.querySelectorAll('.animate-fade-in-up, .animate-slide-in-left, .animate-slide-in-right, .animate-scale-in, .menu-card-3d').forEach(el => {
+            el.style.opacity = '0';
+            if (el.classList.contains('animate-slide-in-left')) {
+                el.style.transform = 'translateX(-100px)';
+            } else if (el.classList.contains('animate-slide-in-right')) {
+                el.style.transform = 'translateX(100px)';
+            } else if (el.classList.contains('animate-scale-in')) {
+                el.style.transform = 'scale(0.8)';
+            } else {
+                el.style.transform = 'translateY(50px)';
+            }
+            el.style.transition = 'all 1s ease-out';
+            observer.observe(el);
+        });
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Parallax effect for floating elements
+        window.addEventListener('scroll', () => {
+            const scrolled = window.pageYOffset;
+            const floatingElements = document.querySelectorAll('.floating-element');
+            
+            floatingElements.forEach((element, index) => {
+                const speed = 0.5 + (index * 0.1);
+                element.style.transform = `translateY(${scrolled * speed}px)`;
+            });
+        });
+
+        // Initialize page
+        document.addEventListener('DOMContentLoaded', () => {
+            // Create particles
+            createParticles();
+            
+            // Set initial visitor count
+            if (!localStorage.getItem('visitorCount')) {
+                localStorage.setItem('visitorCount', '1247');
+            }
+            
+            // Stagger animations for better effect
+            setTimeout(() => {
+                document.querySelectorAll('.animate-fade-in-up, .animate-scale-in').forEach((el, index) => {
+                    setTimeout(() => {
+                        el.style.opacity = '1';
+                        el.style.transform = 'translateY(0) scale(1)';
+                    }, index * 150);
+                });
+            }, 1000);
+        });
+
+        // Add click effects to buttons
+        document.querySelectorAll('.btn-3d, button').forEach(button => {
+            button.addEventListener('click', function(e) {
+                const ripple = document.createElement('span');
+                const rect = this.getBoundingClientRect();
+                const size = Math.max(rect.width, rect.height);
+                const x = e.clientX - rect.left - size / 2;
+                const y = e.clientY - rect.top - size / 2;
+                
+                ripple.style.width = ripple.style.height = size + 'px';
+                ripple.style.left = x + 'px';
+                ripple.style.top = y + 'px';
+                ripple.classList.add('ripple');
+                
+                this.appendChild(ripple);
+                
+                setTimeout(() => {
+                    ripple.remove();
+                }, 600);
+            });
+        });
+
+        // Add ripple effect styles
+        const style = document.createElement('style');
+        style.textContent = `
+            .ripple {
+                position: absolute;
+                border-radius: 50%;
+                background: rgba(255, 255, 255, 0.6);
+                transform: scale(0);
+                animation: ripple-animation 0.6s linear;
+                pointer-events: none;
+            }
+            
+            @keyframes ripple-animation {
+                to {
+                    transform: scale(4);
+                    opacity: 0;
+                }
+            }
+        `;
+        document.head.appendChild(style);
+    </script>
+<script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'972575b516937a2e',t:'MTc1NTczMDMzMy4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
